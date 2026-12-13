@@ -23,21 +23,21 @@
               <div class="icon-box cyan-glow q-mr-md"><q-icon name="location_on" color="cyan-13" size="sm" /></div>
               <div>
                 <div class="text-weight-bold text-subtitle1">Command HQ</div>
-                <div class="text-grey-5">Dhaka, Bangladesh</div>
+                <div class="text-grey-5">84/7 west bashantek, dhaka cant. 1206, Dhaka , Bangladesh</div>
               </div>
             </div>
             <div class="flex items-center info-row q-pa-sm">
               <div class="icon-box cyan-glow q-mr-md"><q-icon name="mail" color="cyan-13" size="sm" /></div>
               <div>
                 <div class="text-weight-bold text-subtitle1">Encrypted Mail</div>
-                <div class="text-grey-5">hello@neurocoders.com</div>
+                <div class="text-grey-5">kaziemran425@gmail.com</div>
               </div>
             </div>
             <div class="flex items-center info-row q-pa-sm">
               <div class="icon-box cyan-glow q-mr-md"><q-icon name="phone" color="cyan-13" size="sm" /></div>
               <div>
                 <div class="text-weight-bold text-subtitle1">Direct Line</div>
-                <div class="text-grey-5">+880 1234 567 890</div>
+                <div class="text-grey-5">01677804254</div>
               </div>
             </div>
           </div>
@@ -139,6 +139,7 @@ import { ref } from 'vue'
 import { useQuasar } from 'quasar'
 
 const $q = useQuasar()
+const WHATSAPP_NUMBER = '8801677804254'
 
 const form = ref({
   name: '',
@@ -149,30 +150,36 @@ const form = ref({
 const isSubmitting = ref(false)
 
 const onSubmit = async () => {
-  // Start loading animation
   isSubmitting.value = true
 
-  // Simulate API Network Request (2 seconds delay)
-  await new Promise(resolve => setTimeout(resolve, 2000))
+  const payloadText = [
+    '*New Transmission*',
+    `Name: ${form.value.name.trim()}`,
+    `Email: ${form.value.email.trim()}`,
+    `Message: ${form.value.message.trim()}`
+  ].join('\n')
 
-  // Real API Integration goes here
-  // const response = await axios.post('/api/contact', form.value)
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(payloadText)}`
 
-  // Stop loading
+  await new Promise(resolve => setTimeout(resolve, 400))
+
+  const openedWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+  if (!openedWindow) {
+    window.location.href = whatsappUrl
+  }
+
   isSubmitting.value = false
 
-  // Show Success Notification
   $q.notify({
     color: 'cyan-13',
     textColor: 'dark',
     icon: 'task_alt',
-    message: 'Transmission Successful! Our systems have received your payload.',
+    message: 'Redirecting to WhatsApp with your payload.',
     position: 'top-right',
     timeout: 3000,
     classes: 'notify-glow'
   })
 
-  // Reset Form fields after submission
   form.value = {
     name: '',
     email: '',
